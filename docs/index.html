@@ -1,0 +1,483 @@
+<!-- =========================================
+     1. Document Head: Metadata, Fonts, Bootstrap & Global CSS
+     ========================================= -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Signal Bridge – Keyword Event Study Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+      /* --- Deep blue pill-style link (right side: Open) --- */
+      .open-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: #1e3a8a;
+        text-decoration: none;
+        background: rgba(30, 58, 138, 0.06);   /* Light blue background */
+        transition:
+          background 0.18s ease,
+          transform 0.18s ease,
+          box-shadow 0.18s ease,
+          color 0.18s ease;
+      }
+
+      .open-link:hover {
+        color: #1d4ed8;
+        background: rgba(30, 64, 175, 0.16);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 10px rgba(15, 23, 42, 0.16);
+        text-decoration: none;
+      }
+
+      .open-link-icon {
+        font-size: 0.8em;
+        opacity: 0.8;
+      }
+
+      /* ========== Overall background ========== */
+      body.sb-body {
+        margin: 0;
+        min-height: 100vh;
+        background-color: #f7f7fb; /* Blank area in the lower space */
+        color: #0f172a;
+      }
+
+      /* Page width container */
+      .sb-page-shell {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 40px 60px;
+      }
+
+      /* ========== Hero area: gradient background ========== */
+      .sb-hero-shell {
+        width: 100%;
+        /* Deep blue → medium blue → gradually fading to nearly white */
+        background: linear-gradient(
+          to bottom,
+          #050716 0%,
+          #071428 22%,
+          #0d2035 45%,
+          #1b3047 63%,
+          #4a607b 78%,
+          #dde4f2 95%,
+          #f7f7fb 100%
+        );
+        color: #f9fafb;
+        padding: 80px 0 110px 0;
+      }
+
+      .sb-hero-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 40px;
+      }
+
+      /* Top Title */
+      .sb-logo-wordmark {
+        text-align: center;
+        font-family: 'Inter', 'SF Pro Display', Helvetica, Arial, sans-serif;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+
+        font-size: clamp(48px, 7vw, 120px);
+        line-height: 0.9;
+
+        background: linear-gradient(
+          90deg,
+          #ffffff 0%,
+          #d8d9db 25%,
+          #b4b6b8 50%,
+          #e6e7e8 75%,
+          #ffffff 100%
+        );
+        -webkit-background-clip: text;
+        color: transparent;
+
+        filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.35));
+      }
+
+      .sb-tagline {
+        margin-top: 10px;
+        text-align: center;
+        font-size: 14px;
+        color: #ffffff;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .sb-hero-title {
+        margin-top: 36px;
+        font-size: clamp(26px, 3.2vw, 34px);
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        text-align: center;
+        color: #ffffff;
+      }
+
+      .sb-hero-copy {
+        margin-top: 14px;
+        font-size: 16px;
+        line-height: 1.7;
+        text-align: center;
+        color: #d3ddff;
+        max-width: 720px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .sb-hero-slogan {
+        margin-top: 18px;
+        text-align: center;
+        font-weight: 600;
+        background: linear-gradient(
+          90deg,
+          #b98a28,
+          #e0b13c,
+          #f4d56f,
+          #e0b13c,
+          #b98a28
+        );
+        -webkit-background-clip: text;
+        color: transparent;
+        font-size: 16px;
+      }
+
+      /* ========== Search Card ========== */
+      .sb-search-shell {
+        max-width: 980px;
+        margin: -72px auto 56px auto;
+      }
+
+      .sb-glass-card {
+        position: relative;
+        border-radius: 32px;
+        padding: 26px 28px 24px;
+        background:
+          radial-gradient(circle at top left, rgba(56, 189, 248, 0.22), transparent 46%),
+          rgba(9, 16, 29, 0.96);
+        border: 1px solid rgba(147, 163, 183, 0.65);
+        box-shadow:
+          0 30px 90px rgba(2, 8, 23, 0.9),
+          0 0 0 1px rgba(15, 23, 42, 0.45);
+        backdrop-filter: blur(26px);
+        -webkit-backdrop-filter: blur(26px);
+        color: #e5e7eb;
+      }
+
+      .sb-glass-card label {
+        font-size: 12px;
+        font-weight: 600;
+        color: #e5e7eb;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        margin-bottom: 4px;
+      }
+
+      .sb-glass-card .form-control,
+      .sb-glass-card .form-select {
+        background-color: rgba(7, 13, 26, 0.98);
+        border-radius: 999px;
+        border: 1px solid rgba(148, 163, 184, 0.85);
+        color: #f3f4f6;
+        font-size: 14px;
+        padding-inline: 18px;
+      }
+
+      .sb-glass-card .form-control::placeholder {
+        color: #6b7280;
+      }
+
+      .sb-glass-card .form-control:focus,
+      .sb-glass-card .form-select:focus {
+        background-color: rgba(7, 13, 26, 1);
+        border-color: #38bdf8;
+        outline: none;
+        box-shadow: 0 0 0 1px #38bdf8;
+      }
+
+      .sb-glass-card .form-text {
+        font-size: 12px;
+        color: #9ca3af;
+      }
+
+      .sb-primary-btn {
+        border-radius: 999px;
+        border: none;
+        font-weight: 500;
+        font-size: 15px;
+        background-image: linear-gradient(135deg, #1d4ed8, #38bdf8);
+        color: #f9fafb;
+        padding: 11px 24px;
+        box-shadow: 0 20px 45px rgba(15, 23, 42, 0.95);
+        width: 100%;
+        transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s;
+      }
+
+      .sb-primary-btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 28px 64px rgba(15, 23, 42, 1);
+        opacity: 0.97;
+      }
+
+      .alert {
+        font-size: 13px;
+      }
+
+      /* ========== The lower content area ========== */
+      .sb-section-heading {
+        font-size: 26px;
+        font-weight: 600;
+        color: #0f172a;
+        margin-bottom: 8px;
+      }
+
+      .sb-section-subtitle {
+        font-size: 14px;
+        color: #64748b;
+        margin-bottom: 20px;
+      }
+
+      .sb-results-card {
+        border-radius: 20px;
+        padding: 22px 24px 8px 24px;
+        background-color: #ffffff;
+        border: 1px solid #e2e8f0;
+        box-shadow:
+          0 16px 40px rgba(15, 23, 42, 0.04),
+          0 0 0 1px rgba(148, 163, 184, 0.16);
+      }
+
+      .sb-results-card h2 {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 6px;
+        color: #0f172a;
+      }
+
+      .sb-results-card p {
+        font-size: 13px;
+        color: #64748b;
+        margin-bottom: 12px;
+      }
+
+      .sb-results-card .table {
+        width: 100%;
+        font-size: 13px;
+        color: #0f172a;
+      }
+
+      .sb-results-card thead {
+        background-color: #f8fafc;
+      }
+
+      .sb-results-card thead th {
+        border-bottom-color: #e2e8f0;
+        color: #64748b;
+        font-weight: 500;
+      }
+
+      .sb-results-card tbody tr:nth-child(odd) {
+        background-color: #ffffff;
+      }
+
+      .sb-results-card tbody tr:nth-child(even) {
+        background-color: #f9fafb;
+      }
+
+      .sb-results-card tbody tr:hover {
+        background-color: #e0f2fe;
+      }
+
+      .sb-results-card td,
+      .sb-results-card th {
+        border-color: #e2e8f0;
+      }
+
+      .sb-link-light {
+        color: #2563eb;
+        text-decoration: none;
+      }
+
+      .sb-link-light:hover {
+        text-decoration: underline;
+      }
+    </style>
+</head>
+
+<!-- =========================================
+     2. Hero Section (Branding & Messaging)
+     ========================================= -->
+<body class="sb-body">
+
+  <div class="sb-hero-shell">
+    <div class="sb-hero-inner">
+      <section class="sb-hero">
+        <div class="sb-logo-wordmark">
+          SIGNAL&nbsp;BRIDGE
+        </div>
+
+        <div class="sb-tagline">
+          KEYWORD-DRIVEN AI EVENT ANALYTICS
+        </div>
+
+        <h1 class="sb-hero-title">
+          Trade the AI News Cycle — Before the Market Does.
+        </h1>
+
+        <p class="sb-hero-copy">
+          AI innovation moves in rapid, high-velocity cycles.
+          Signal Bridge connects the dots between fast-changing AI news and sector stock performance —
+          automatically quantifying how each event impacts returns, significance, and momentum.
+        </p>
+
+        <p class="sb-hero-slogan">
+          Type a keyword. Reveal the market impact. Trade with clarity.
+        </p>
+      </section>
+    </div>
+  </div>
+
+  <!-- =========================================
+     3. Search Card Section (Ticker + Keyword Form)
+     ========================================= -->
+  <section class="sb-search-shell">
+    <div class="sb-glass-card">
+      {% if error_msg %}
+        <div class="alert alert-warning mb-3">{{ error_msg }}</div>
+      {% endif %}
+
+      <form method="POST" action="{{ url_for('dashboard') }}">
+        <div class="row g-3 align-items-end">
+          <div class="col-md-4">
+            <label for="ticker" class="form-label">Ticker</label>
+            <select class="form-select" id="ticker" name="ticker" required>
+              <option value="" disabled {% if not selected_ticker %}selected{% endif %}>
+                Select a ticker
+              </option>
+              {% for t in tickers %}
+                <option value="{{ t }}"
+                        {% if selected_ticker == t %}selected{% endif %}>
+                  {{ t }}
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="col-md-5">
+            <label for="keywords" class="form-label">Keyword</label>
+            <input type="text"
+                   class="form-control"
+                   id="keywords"
+                   name="keywords"
+                   placeholder="chips, export control, policy, wafer..."
+                   value="{{ entered_keywords or '' }}">
+
+          </div>
+
+          <div class="col-md-3 d-grid">
+            <button type="submit" class="sb-primary-btn">
+              Run
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-3 form-text">
+          Keywords will be matched against our AI-related keyword tags
+          (<span style="font-family:monospace;">Customized_Keywords_matched</span>) in MongoDB.
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- =========================================
+     4. Results Section (CAR Table + Ranking)
+     ========================================= -->
+  <div class="sb-page-shell">
+
+    {% if results %}
+      <section>
+        <h2 class="sb-section-heading">
+          News Events and Event Study Metrics
+        </h2>
+        <p class="sb-section-subtitle">
+          Ranked by cumulative abnormal return (CAR) and statistical significance
+          for <strong>{{ selected_ticker }}</strong>
+          {% if entered_keywords %} · Keywords: <strong>{{ entered_keywords }}</strong>{% endif %}.
+        </p>
+
+        <div class="sb-results-card">
+          <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0">
+              <thead>
+                <tr>
+                  <th scope="col">Rank</th>
+                  <th scope="col">Event Date</th>
+                  <th scope="col">Headline</th>
+                  <th scope="col">CAR (1Month, %)</th>
+                  <th scope="col">p-value</th>
+                  <th scope="col">Significance</th>
+                  <th scope="col" class="text-center">News</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for r in results %}
+                  <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ r.event_date }}</td>
+                    <td style="max-width: 320px;">
+                      {{ r.headline }}
+                      {% if r.matched_keywords %}
+                        <div class="small text-muted">
+                          Keywords: {{ r.matched_keywords }}
+                        </div>
+                      {% endif %}
+                    </td>
+                    <td>{{ r.CAR_pct | round(2) }} %</td>
+                    <td>{{ r.p_value | round(4) }}</td>
+                    <td>{{ r.significance }}</td>
+                    <td class="text-center">
+                      {% if r.web_url %}
+                        <a href="{{ r.web_url }}" target="_blank" class="open-link">
+                          Open <span class="open-link-icon">↗</span>
+                        </a>
+                      {% else %}
+                        <span class="text-muted small">N/A</span>
+                      {% endif %}
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+
+          <p class="small mt-2" style="color:#94a3b8;">
+            Note: CAR is computed as the compounded cumulative abnormal return
+            over the one-month window following each news event date.
+          </p>
+        </div>
+      </section>
+    {% endif %}
+
+  </div> <!-- /sb-page-shell -->
+
+  <!-- ==========================================
+     5. Bootstrap Script & Closing Tags
+     ========================================== -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
